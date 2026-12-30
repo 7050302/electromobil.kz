@@ -1,0 +1,233 @@
+[
+  {
+    "slug": "almaty",
+    "name_ru": "Алматы",
+    "name_kk": "Алматы",
+    "in_ru": "в Алматы",
+    "in_kk": "Алматыда",
+    "kwh_day": 32.5,
+    "kwh_night": 19.5,
+    "jan_temp_c": -6,
+    "stations_est": 240
+  },
+  {
+    "slug": "astana",
+    "name_ru": "Астана",
+    "name_kk": "Астана",
+    "in_ru": "в Астане",
+    "in_kk": "Астанада",
+    "kwh_day": 28.0,
+    "kwh_night": 16.0,
+    "jan_temp_c": -18,
+    "stations_est": 165
+  },
+  {
+    "slug": "shymkent",
+    "name_ru": "Шымкент",
+    "name_kk": "Шымкент",
+    "in_ru": "в Шымкенте",
+    "in_kk": "Шымкентте",
+    "kwh_day": 31.0,
+    "kwh_night": 18.5,
+    "jan_temp_c": -1,
+    "stations_est": 48
+  },
+  {
+    "slug": "karaganda",
+    "name_ru": "Караганда",
+    "name_kk": "Қарағанды",
+    "in_ru": "в Караганде",
+    "in_kk": "Қарағандыда",
+    "kwh_day": 27.5,
+    "kwh_night": 15.5,
+    "jan_temp_c": -16,
+    "stations_est": 26
+  },
+  {
+    "slug": "aktobe",
+    "name_ru": "Актобе",
+    "name_kk": "Ақтөбе",
+    "in_ru": "в Актобе",
+    "in_kk": "Ақтөбеде",
+    "kwh_day": 25.0,
+    "kwh_night": 14.5,
+    "jan_temp_c": -15,
+    "stations_est": 18
+  },
+  {
+    "slug": "atyrau",
+    "name_ru": "Атырау",
+    "name_kk": "Атырау",
+    "in_ru": "в Атырау",
+    "in_kk": "Атырауда",
+    "kwh_day": 24.5,
+    "kwh_night": 14.0,
+    "jan_temp_c": -9,
+    "stations_est": 16
+  },
+  {
+    "slug": "aktau",
+    "name_ru": "Актау",
+    "name_kk": "Ақтау",
+    "in_ru": "в Актау",
+    "in_kk": "Ақтауда",
+    "kwh_day": 26.0,
+    "kwh_night": 15.0,
+    "jan_temp_c": -2,
+    "stations_est": 15
+  },
+  {
+    "slug": "pavlodar",
+    "name_ru": "Павлодар",
+    "name_kk": "Павлодар",
+    "in_ru": "в Павлодаре",
+    "in_kk": "Павлодарда",
+    "kwh_day": 24.0,
+    "kwh_night": 13.5,
+    "jan_temp_c": -18,
+    "stations_est": 14
+  },
+  {
+    "slug": "ust-kamenogorsk",
+    "name_ru": "Усть-Каменогорск",
+    "name_kk": "Өскемен",
+    "in_ru": "в Усть-Каменогорске",
+    "in_kk": "Өскеменде",
+    "kwh_day": 23.5,
+    "kwh_night": 13.5,
+    "jan_temp_c": -17,
+    "stations_est": 14
+  },
+  {
+    "slug": "kostanay",
+    "name_ru": "Костанай",
+    "name_kk": "Қостанай",
+    "in_ru": "в Костанае",
+    "in_kk": "Қостанайда",
+    "kwh_day": 28.5,
+    "kwh_night": 16.5,
+    "jan_temp_c": -17,
+    "stations_est": 15
+  },
+  {
+    "slug": "taraz",
+    "name_ru": "Тараз",
+    "name_kk": "Тараз",
+    "in_ru": "в Таразе",
+    "in_kk": "Таразда",
+    "kwh_day": 29.5,
+    "kwh_night": 17.0,
+    "jan_temp_c": -4,
+    "stations_est": 12
+  },
+  {
+    "slug": "uralsk",
+    "name_ru": "Уральск",
+    "name_kk": "Орал",
+    "in_ru": "в Уральске",
+    "in_kk": "Оралда",
+    "kwh_day": 26.5,
+    "kwh_night": 15.0,
+    "jan_temp_c": -14,
+    "stations_est": 11
+  },
+  {
+    "slug": "semey",
+    "name_ru": "Семей",
+    "name_kk": "Семей",
+    "in_ru": "в Семее",
+    "in_kk": "Семейде",
+    "kwh_day": 24.0,
+    "kwh_night": 13.5,
+    "jan_temp_c": -17,
+    "stations_est": 10
+  },
+  {
+    "slug": "petropavlovsk",
+    "name_ru": "Петропавловск",
+    "name_kk": "Петропавл",
+    "in_ru": "в Петропавловске",
+    "in_kk": "Петропавлда",
+    "kwh_day": 27.0,
+    "kwh_night": 15.5,
+    "jan_temp_c": -19,
+    "stations_est": 9
+  },
+  {
+    "slug": "kyzylorda",
+    "name_ru": "Кызылорда",
+    "name_kk": "Қызылорда",
+    "in_ru": "в Кызылорде",
+    "in_kk": "Қызылордада",
+    "kwh_day": 28.0,
+    "kwh_night": 16.0,
+    "jan_temp_c": -8,
+    "stations_est": 8
+  },
+  {
+    "slug": "kokshetau",
+    "name_ru": "Кокшетау",
+    "name_kk": "Көкшетау",
+    "in_ru": "в Кокшетау",
+    "in_kk": "Көкшетауда",
+    "kwh_day": 27.5,
+    "kwh_night": 15.5,
+    "jan_temp_c": -18,
+    "stations_est": 11
+  },
+  {
+    "slug": "taldykorgan",
+    "name_ru": "Талдыкорган",
+    "name_kk": "Талдықорған",
+    "in_ru": "в Талдыкоргане",
+    "in_kk": "Талдықорғанда",
+    "kwh_day": 31.5,
+    "kwh_night": 18.5,
+    "jan_temp_c": -9,
+    "stations_est": 10
+  },
+  {
+    "slug": "turkestan",
+    "name_ru": "Туркестан",
+    "name_kk": "Түркістан",
+    "in_ru": "в Туркестане",
+    "in_kk": "Түркістанда",
+    "kwh_day": 30.5,
+    "kwh_night": 18.0,
+    "jan_temp_c": -3,
+    "stations_est": 12
+  },
+  {
+    "slug": "temirtau",
+    "name_ru": "Темиртау",
+    "name_kk": "Теміртау",
+    "in_ru": "в Темиртау",
+    "in_kk": "Теміртауда",
+    "kwh_day": 27.5,
+    "kwh_night": 15.5,
+    "jan_temp_c": -16,
+    "stations_est": 6
+  },
+  {
+    "slug": "ekibastuz",
+    "name_ru": "Экибастуз",
+    "name_kk": "Екібастұз",
+    "in_ru": "в Экибастузе",
+    "in_kk": "Екібастұзда",
+    "kwh_day": 23.0,
+    "kwh_night": 13.0,
+    "jan_temp_c": -18,
+    "stations_est": 5
+  },
+  {
+    "slug": "konaev",
+    "name_ru": "Конаев",
+    "name_kk": "Қонаев",
+    "in_ru": "в Конаеве",
+    "in_kk": "Қонаевта",
+    "kwh_day": 32.0,
+    "kwh_night": 19.0,
+    "jan_temp_c": -7,
+    "stations_est": 14
+  }
+]
