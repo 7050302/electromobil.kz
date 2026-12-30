@@ -148,6 +148,32 @@ final class Data
         return null;
     }
 
+    public static function stationsData(): array
+    {
+        return self::load('stations.json');
+    }
+
+    public static function stations(?string $citySlug = null): array
+    {
+        $all = self::stationsData()['stations'] ?? [];
+        if ($citySlug === null || $citySlug === '') {
+            return $all;
+        }
+        return array_values(array_filter(
+            $all,
+            static fn(array $s): bool => ($s['city'] ?? '') === $citySlug
+        ));
+    }
+
+    public static function mapCenter(?string $citySlug = null): array
+    {
+        $centers = self::stationsData()['centers'] ?? [];
+        if ($citySlug !== null && isset($centers[$citySlug])) {
+            return $centers[$citySlug];
+        }
+        return ['lat' => 48.0196, 'lng' => 66.9237, 'zoom' => 5];
+    }
+
     public static function formatPriceMln(int $kzt, string $lang = 'ru'): string
     {
         $mln = number_format($kzt / 1_000_000, 1, '.', '');

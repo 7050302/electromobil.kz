@@ -15,6 +15,19 @@ class TestCatalogIntegrity(unittest.TestCase):
         self.models = json.loads((DATA / "models.json").read_text(encoding="utf-8"))
         self.hubs = json.loads((DATA / "hubs.json").read_text(encoding="utf-8"))
         self.guides = json.loads((DATA / "guides.json").read_text(encoding="utf-8"))
+        self.stations_data = json.loads((DATA / "stations.json").read_text(encoding="utf-8"))
+
+    def test_stations_cover_all_cities(self):
+        centers = self.stations_data.get("centers", {})
+        stations = self.stations_data.get("stations", [])
+        self.assertGreaterEqual(len(stations), 30)
+        for c in self.cities:
+            slug = c["slug"]
+            self.assertIn(slug, centers, f"Missing map center for city {slug}")
+        for s in stations:
+            self.assertTrue(40.0 <= s["lat"] <= 56.0, f"Bad lat for {s['id']}")
+            self.assertTrue(46.0 <= s["lng"] <= 88.0, f"Bad lng for {s['id']}")
+            self.assertIsInstance(s["ports"], list)
 
     def test_counts_and_uniqueness(self):
         self.assertEqual(len(self.cities), 21)
