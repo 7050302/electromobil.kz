@@ -216,4 +216,100 @@
     });
     updateChg();
   }
+
+  // Interactive Charging Map (Leaflet + OpenStreetMap)
+  var mapEl = document.getElementById('evChargingMap');
+  var stationsScript = document.getElementById('evStationsData');
+  if (mapEl && stationsScript && typeof window.L !== 'undefined') {
+    var stations = [];
+    try { stations = JSON.parse(stationsScript.textContent || '[]'); } catch (e) {}
+    var isKkMap = mapEl.dataset.lang === 'kk';
+    var initLat = Number(mapEl.dataset.lat) || 48.0196;
+    var initLng = Number(mapEl.dataset.lng) || 66.9237;
+    var initZoom = Number(mapEl.dataset.zoom) || 5;
+
+    var map = window.L.map(mapEl, { scrollWheelZoom: false }).setView([initLat, initLng], initZoom);
+    window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    var markersLayer = window.L.layerGroup().addTo(map);
+    var markerById = {};
+    var portSel = document.getElementById('mapFilterPort');
+    var powSel = document.getElementById('mapFilterPower');
+    var mapCountEl = document.getElementById('evMapCount');
+    var listEl = document.getElementById('evStationList');
+    var stationCards = listEl ? Array.prototype.slice.call(listEl.querySelectorAll('.ev-station-card')) : [];
+
+    function escHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function buildPopup(st) {
+      var g2 = 'https://2gis.kz/geo/' + encodeURIComponent(st.lng + ',' + st.lat);
+      var ym = 'https://yandex.kz/maps/?rtext=~' + encodeURIComponent(st.lat + ',' + st.lng) + '&rtt=auto';
+      return '<div class="ev-popup">'
+        + '<h4>' + escHtml(st.name) + '</h4>'
+        + '<p>' + escHtml(st.address) + ' · <strong>' + st.power_kw + (isKkMap ? ' кВт' : ' кВт') + '</strong></p>'
+        + '<p>' + escHtml((st.ports || []).join(', ')) + ' · ' + escHtml(st.network) + ' (~' + st.tariff_kzt + ' ₸)</p>'
+        + '<div class="ev-popup-links">'
+        + '<a href="' + g2 + '" target="_blank" rel="noopener noreferrer">2GIS</a>'
+        + '<a href="' + ym + '" target="_blank" rel="noopener noreferrer">' + (isKkMap ? 'Маршрут' : 'Яндекс.Карты') + '</a>'
+        + '</div></div>';
+    }
+
+    function renderStations() {
+      var needPort = portSel ? portSel.value : '';
+      var minPow = powSel ? Number(powSel.value) : 0;
+      markersLayer.clearLayers();
+      markerById = {};
+      var visibleIds = {};
+      var count = 0;
+
+      stations.forEach(function (st) {
+        var ports = st.ports || [];
+        if (needPort && ports.indexOf(needPort) === -1) return;
+        if (minPow && Number(st.power_kw) < minPow) return;
+        count++;
+        visibleIds[st.id] = true;
+
+        var cls = Number(st.power_kw) >= 120 ? 'ev-pin ev-pin-fast' : 'ev-pin';
+        var icon = window.L.divIcon({
+          className: '',
+          html: '<div class="' + cls + '">⚡' + st.power_kw + '</div>',
+          iconSize: [52, 24],
+          iconAnchor: [26, 12]
+        });
+        var mk = window.L.marker([st.lat, st.lng], { icon: icon }).bindPopup(buildPopup(st));
+        mk.addTo(markersLayer);
+        markerById[st.id] = mk;
+      });
+
+      stationCards.forEach(function (card) {
+        card.style.display = visibleIds[card.dataset.id] ? '' : 'none';
+      });
+      if (mapCountEl) mapCountEl.textContent = String(count);
+    }
+
+    stationCards.forEach(function (card) {
+      card.addEventListener('click', function (e) {
+        if (e.target && e.target.tagName === 'A') return;
+        var mk = markerById[card.dataset.id];
+        var lat = Number(card.dataset.lat);
+        var lng = Number(card.dataset.lng);
+        if (lat && lng) {
+          map.flyTo([lat, lng], 14, { duration: 0.5 });
+          mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (mk) setTimeout(function () { mk.openPopup(); }, 450);
+        }
+      });
+    });
+
+    if (portSel) portSel.addEventListener('change', renderStations);
+    if (powSel) powSel.addEventListener('change', renderStations);
+    renderStations();
+  }
 })();
