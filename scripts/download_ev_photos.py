@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """
 Download unique, watermark-free 16:9 WebP photos for all 52 EV/PHEV models
-in data/models.json from Wikimedia Commons API (CC-licensed automotive photos).
+in data/models.json using:
+  1) en.wikipedia.org pageimages (curated infobox front-3/4 photos, batched)
+  2) commons.wikimedia.org File search fallback
+With proper HTTP 429 Retry-After backoff so Wikimedia never throttles halfway.
 
-Usage (run under user timur with internet access):
+Usage (run under user timur):
   python3 scripts/download_ev_photos.py
   python3 scripts/download_ev_photos.py --only xiaomi-su7
   python3 scripts/download_ev_photos.py --force
@@ -14,6 +17,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -28,63 +32,119 @@ ROOT = Path(__file__).resolve().parent.parent
 MODELS_PATH = ROOT / "data" / "models.json"
 OUT_ROOT = ROOT / "public" / "images" / "models"
 
-UA = "ElectromobilKZMediaBot/1.0 (https://electromobil.kz; info@electromobil.kz)"
+UA = "ElectromobilKZMediaBot/1.1 (https://electromobil.kz; info@electromobil.kz) Python/3"
+WIKI_API = "https://en.wikipedia.org/w/api.php"
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 
-# Tailored Wikimedia Commons search queries (ordered best-first) for all 52 models
+# Exact en.wikipedia.org article titles for curated infobox images
+WIKI_TITLES = {
+    "zeekr-001": "Zeekr 001",
+    "zeekr-007": "Zeekr 007",
+    "zeekr-x": "Zeekr X",
+    "zeekr-7x": "Zeekr 7X",
+    "zeekr-009": "Zeekr 009",
+    "byd-song-plus-ev": "BYD Song Plus",
+    "byd-song-plus-dmi": "BYD Seal U",
+    "byd-yuan-plus": "BYD Atto 3",
+    "byd-seal": "BYD Seal",
+    "byd-han-ev": "BYD Han",
+    "byd-seagull": "BYD Seagull",
+    "byd-dolphin": "BYD Dolphin",
+    "byd-leopard-5": "Fangchengbao Bao 5",
+    "li-auto-l6": "Li L6",
+    "li-auto-l7": "Li L7",
+    "li-auto-l8": "Li L8",
+    "li-auto-l9": "Li L9",
+    "li-auto-mega": "Li Mega",
+    "deepal-s07": "Deepal S07",
+    "deepal-l07": "Deepal L07",
+    "deepal-g318": "Deepal G318",
+    "avatr-11": "Avatr 11",
+    "avatr-12": "Avatr 12",
+    "avatr-07": "Avatr 07",
+    "xiaomi-su7": "Xiaomi SU7",
+    "xiaomi-yu7": "Xiaomi YU7",
+    "voyah-free": "Voyah Free",
+    "voyah-dream": "Voyah Dreamer",
+    "voyah-passion": "Voyah Passion",
+    "aito-m5": "AITO M5",
+    "aito-m7": "AITO M7",
+    "aito-m9": "AITO M9",
+    "tesla-model-3": "Tesla Model 3",
+    "tesla-model-y": "Tesla Model Y",
+    "tesla-model-x": "Tesla Model X",
+    "lynk-co-08": "Lynk & Co 08",
+    "lynk-co-z10": "Lynk & Co Z10",
+    "hongqi-e-hs9": "Hongqi E-HS9",
+    "hongqi-e-qm5": "Hongqi E-QM5",
+    "kia-ev5": "Kia EV5",
+    "kia-ev6": "Kia EV6",
+    "kia-ev9": "Kia EV9",
+    "hyundai-ioniq-5": "Hyundai Ioniq 5",
+    "hyundai-ioniq-6": "Hyundai Ioniq 6",
+    "geely-galaxy-e5": "Geely Galaxy E5",
+    "geely-galaxy-e8": "Geely Galaxy E8",
+    "geely-galaxy-starship-7": "Geely Galaxy Starship 7",
+    "chery-exlantix-es": "Exeed Sterra ES",
+    "chery-exlantix-et": "Exeed Sterra ET",
+    "chery-exlantix-eq7": "Chery eQ7",
+    "chery-exlantix-nevo-q05": "Changan Nevo Q05",
+    "chery-exlantix-rox-01": "Rox 01",
+}
+
 SEARCH_QUERIES = {
-    "zeekr-001": ["Zeekr 001 front", "Zeekr 001 2024", "Zeekr 001"],
-    "zeekr-007": ["Zeekr 007 front", "Zeekr 007"],
-    "zeekr-x": ["Zeekr X front", "Zeekr X"],
-    "zeekr-7x": ["Zeekr 7X front", "Zeekr 7X"],
-    "zeekr-009": ["Zeekr 009 front", "Zeekr 009"],
-    "byd-song-plus-ev": ["BYD Song Plus EV Champion", "BYD Seal U front", "BYD Song Plus EV"],
-    "byd-song-plus-dmi": ["BYD Song Plus DM-i 2024", "BYD Song Plus DM-i", "BYD Seal U DM-i"],
-    "byd-yuan-plus": ["BYD Atto 3 front", "BYD Yuan Plus front", "BYD Atto 3"],
-    "byd-seal": ["BYD Seal front", "BYD Seal 2024", "BYD Seal"],
-    "byd-han-ev": ["BYD Han EV front", "BYD Han EV"],
-    "byd-seagull": ["BYD Seagull front", "BYD Dolphin Mini", "BYD Seagull"],
-    "byd-dolphin": ["BYD Dolphin front", "BYD Dolphin"],
-    "byd-leopard-5": ["Fangchengbao Bao 5", "BYD Leopard 5", "Fang Cheng Bao 5"],
-    "li-auto-l6": ["Li L6 front", "Li Auto L6", "Lixiang L6"],
-    "li-auto-l7": ["Li L7 front", "Li Auto L7"],
-    "li-auto-l8": ["Li L8 front", "Li Auto L8"],
-    "li-auto-l9": ["Li L9 front", "Li Auto L9"],
-    "li-auto-mega": ["Li Mega front", "Li Auto Mega"],
-    "deepal-s07": ["Deepal S07", "Deepal S7 front", "Shenlan S7"],
-    "deepal-l07": ["Deepal L07", "Deepal SL03 front", "Shenlan SL03"],
+    "zeekr-001": ["Zeekr 001", "Zeekr 001 front"],
+    "zeekr-007": ["Zeekr 007"],
+    "zeekr-x": ["Zeekr X"],
+    "zeekr-7x": ["Zeekr 7X"],
+    "zeekr-009": ["Zeekr 009"],
+    "byd-song-plus-ev": ["BYD Song Plus EV", "BYD Seal U"],
+    "byd-song-plus-dmi": ["BYD Song Plus DM-i", "BYD Seal U"],
+    "byd-yuan-plus": ["BYD Atto 3", "BYD Yuan Plus"],
+    "byd-seal": ["BYD Seal"],
+    "byd-han-ev": ["BYD Han EV", "BYD Han"],
+    "byd-seagull": ["BYD Seagull", "BYD Dolphin Mini"],
+    "byd-dolphin": ["BYD Dolphin"],
+    "byd-leopard-5": ["Fangchengbao Bao 5", "Fang Cheng Bao 5"],
+    "li-auto-l6": ["Li L6", "Li Auto L6"],
+    "li-auto-l7": ["Li L7", "Li Auto L7"],
+    "li-auto-l8": ["Li L8", "Li Auto L8"],
+    "li-auto-l9": ["Li L9", "Li Auto L9"],
+    "li-auto-mega": ["Li Mega"],
+    "deepal-s07": ["Deepal S07", "Deepal S7", "Shenlan S7"],
+    "deepal-l07": ["Deepal L07", "Deepal SL03", "Shenlan SL03"],
     "deepal-g318": ["Deepal G318"],
-    "avatr-11": ["Avatr 11 front", "Avatr 11"],
-    "avatr-12": ["Avatr 12 front", "Avatr 12"],
-    "avatr-07": ["Avatr 07 front", "Avatr 07"],
-    "xiaomi-su7": ["Xiaomi SU7 front", "Xiaomi SU7"],
-    "xiaomi-yu7": ["Xiaomi YU7", "Xiaomi SU7 Max"],
-    "voyah-free": ["Voyah Free front", "Voyah Free 2024", "Voyah Free"],
-    "voyah-dream": ["Voyah Dreamer front", "Voyah Dream front", "Voyah Dreamer"],
-    "voyah-passion": ["Voyah Passion front", "Voyah Zhuiguang"],
-    "aito-m5": ["AITO M5 front", "Seres 5 front", "AITO M5"],
-    "aito-m7": ["AITO M7 front", "AITO M7 2024", "AITO M7"],
-    "aito-m9": ["AITO M9 front", "AITO M9"],
-    "tesla-model-3": ["Tesla Model 3 Highland", "2024 Tesla Model 3 front", "Tesla Model 3 front"],
-    "tesla-model-y": ["Tesla Model Y Juniper", "2025 Tesla Model Y", "Tesla Model Y front"],
-    "tesla-model-x": ["Tesla Model X Plaid", "Tesla Model X front"],
-    "lynk-co-08": ["Lynk & Co 08 front", "Lynk & Co 08"],
-    "lynk-co-z10": ["Lynk & Co Z10 front", "Lynk & Co Z10"],
-    "hongqi-e-hs9": ["Hongqi E-HS9 front", "Hongqi E-HS9"],
-    "hongqi-e-qm5": ["Hongqi E-QM5 front", "Hongqi E-QM5"],
-    "kia-ev5": ["Kia EV5 front", "Kia EV5"],
-    "kia-ev6": ["Kia EV6 front", "Kia EV6 2024", "Kia EV6"],
-    "kia-ev9": ["Kia EV9 front", "Kia EV9"],
-    "hyundai-ioniq-5": ["Hyundai Ioniq 5 front", "Hyundai Ioniq 5 2024", "Hyundai Ioniq 5"],
-    "hyundai-ioniq-6": ["Hyundai Ioniq 6 front", "Hyundai Ioniq 6"],
+    "avatr-11": ["Avatr 11"],
+    "avatr-12": ["Avatr 12"],
+    "avatr-07": ["Avatr 07"],
+    "xiaomi-su7": ["Xiaomi SU7"],
+    "xiaomi-yu7": ["Xiaomi YU7", "Xiaomi SU7"],
+    "voyah-free": ["Voyah Free"],
+    "voyah-dream": ["Voyah Dreamer", "Voyah Dream"],
+    "voyah-passion": ["Voyah Zhuiguang", "Voyah Passion"],
+    "aito-m5": ["AITO M5", "Seres 5"],
+    "aito-m7": ["AITO M7"],
+    "aito-m9": ["AITO M9"],
+    "tesla-model-3": ["Tesla Model 3 Highland", "Tesla Model 3"],
+    "tesla-model-y": ["Tesla Model Y"],
+    "tesla-model-x": ["Tesla Model X"],
+    "lynk-co-08": ["Lynk & Co 08"],
+    "lynk-co-z10": ["Lynk & Co Z10"],
+    "hongqi-e-hs9": ["Hongqi E-HS9"],
+    "hongqi-e-qm5": ["Hongqi E-QM5"],
+    "kia-ev5": ["Kia EV5"],
+    "kia-ev6": ["Kia EV6"],
+    "kia-ev9": ["Kia EV9"],
+    "hyundai-ioniq-5": ["Hyundai Ioniq 5"],
+    "hyundai-ioniq-6": ["Hyundai Ioniq 6"],
     "geely-galaxy-e5": ["Geely Galaxy E5", "Geely EX5"],
-    "geely-galaxy-e8": ["Geely Galaxy E8 front", "Geely Galaxy E8"],
+    "geely-galaxy-e8": ["Geely Galaxy E8"],
     "geely-galaxy-starship-7": ["Geely Galaxy Starship 7", "Geely Galaxy L7"],
     "chery-exlantix-es": ["Exeed Sterra ES", "Exlantix ES"],
     "chery-exlantix-et": ["Exeed Sterra ET", "Exlantix ET"],
     "chery-exlantix-eq7": ["Chery eQ7", "Chery Shuxiangjia"],
     "chery-exlantix-nevo-q05": ["Changan Qiyuan Q05", "Changan Nevo Q05"],
-    "chery-exlantix-rox-01": ["Polestones 01", "Jishi 01", "Rox 01"],
+    "chery-exlantix-rox-01": ["Polestones 01", "Rox 01", "Jishi 01"],
 }
 
 BAD_KEYWORDS = (
@@ -97,34 +157,99 @@ BAD_KEYWORDS = (
 GOOD_KEYWORDS = ("front", "3/4", "2024", "2025", "2026", "auto shanghai", "auto china", "iaa", "beijing")
 
 
-def http_get(url: str, timeout: int = 20, retries: int = 3) -> bytes:
+def http_get(url: str, timeout: int = 25, retries: int = 5) -> bytes:
     last_err = None
     for attempt in range(retries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.read()
+        except urllib.error.HTTPError as e:
+            last_err = e
+            if e.code == 429:
+                ra = e.headers.get("Retry-After")
+                wait = float(ra) if (ra and ra.isdigit()) else (8.0 * (attempt + 1))
+                print(f"    429 rate-limit, sleeping {wait:.0f}s...")
+                time.sleep(wait)
+            elif e.code >= 500:
+                time.sleep(4.0 * (attempt + 1))
+            else:
+                raise
         except Exception as e:
             last_err = e
-            wait = 2.0 * (attempt + 1)
-            time.sleep(wait)
+            time.sleep(3.0 * (attempt + 1))
     raise last_err
 
 
-def search_commons(query: str, limit: int = 12) -> list:
+def fetch_wiki_pageimages(model_ids: list) -> dict:
+    """Batch-fetch curated main infobox images from en.wikipedia.org (up to 25 titles/request)."""
+    title_to_ids = {}
+    for mid in model_ids:
+        t = WIKI_TITLES.get(mid)
+        if t:
+            title_to_ids.setdefault(t, []).append(mid)
+
+    found = {}
+    titles = list(title_to_ids.keys())
+    for i in range(0, len(titles), 25):
+        batch = titles[i:i + 25]
+        params = urllib.parse.urlencode({
+            "action": "query",
+            "format": "json",
+            "redirects": "1",
+            "titles": "|".join(batch),
+            "prop": "pageimages",
+            "piprop": "thumbnail|original|name",
+            "pithumbsize": "1280",
+        })
+        try:
+            data = json.loads(http_get(f"{WIKI_API}?{params}").decode("utf-8"))
+        except Exception as e:
+            print(f"  wiki batch err: {e}")
+            continue
+
+        q = data.get("query") or {}
+        redir_map = {}
+        for r in (q.get("redirects") or []):
+            redir_map[r["to"]] = r["from"]
+        norm_map = {}
+        for n in (q.get("normalized") or []):
+            norm_map[n["to"]] = n["from"]
+
+        for page in (q.get("pages") or {}).values():
+            if "missing" in page:
+                continue
+            thumb = (page.get("thumbnail") or {}).get("source")
+            orig = (page.get("original") or {}).get("source")
+            fname = page.get("pageimage") or ""
+            if not (thumb or orig):
+                continue
+            if fname.lower().endswith((".svg", ".gif")):
+                continue
+            # Prefer original if jpeg/png and reasonable, else 1280px thumb
+            url = orig if (orig and orig.lower().endswith((".jpg", ".jpeg", ".webp"))) else (thumb or orig)
+            ptitle = page.get("title", "")
+            cand_titles = {ptitle, redir_map.get(ptitle, ""), norm_map.get(ptitle, "")}
+            for ct in cand_titles:
+                for mid in title_to_ids.get(ct, []):
+                    found[mid] = {"title": "Wiki:" + fname, "url": url, "thumb": thumb or url, "orig_url": orig or url}
+        time.sleep(1.0)
+    return found
+
+
+def search_commons(query: str, limit: int = 10) -> list:
     params = urllib.parse.urlencode({
         "action": "query",
         "format": "json",
         "generator": "search",
-        "gsrnamespace": "6",  # File:
+        "gsrnamespace": "6",
         "gsrsearch": f"{query} filetype:bitmap",
         "gsrlimit": str(limit),
         "prop": "imageinfo",
         "iiprop": "url|size|mime",
-        "iiurlwidth": "1400",
+        "iiurlwidth": "1280",
     })
-    raw = http_get(f"{COMMONS_API}?{params}")
-    data = json.loads(raw.decode("utf-8"))
+    data = json.loads(http_get(f"{COMMONS_API}?{params}").decode("utf-8"))
     pages = (data.get("query") or {}).get("pages") or {}
     results = []
     for p in pages.values():
@@ -137,18 +262,21 @@ def search_commons(query: str, limit: int = 12) -> list:
             continue
         w = int(ii.get("width") or 0)
         h = int(ii.get("height") or 0)
-        if w < 800 or h < 450:
+        size_b = int(ii.get("size") or 0)
+        if w < 700 or h < 400:
             continue
         ratio = w / max(h, 1)
-        if ratio < 1.15 or ratio > 2.35:
+        if ratio < 1.1 or ratio > 2.4:
             continue
-        dl_url = ii.get("thumburl") or ii.get("url")
-        if not dl_url:
-            continue
+        orig = ii.get("url", "")
+        thumb = ii.get("thumburl", "")
+        # Direct original URL avoids Wikimedia /thumb/ 429 rate-limiter!
+        dl_url = orig if (orig and (size_b == 0 or size_b <= 6_000_000)) else (thumb or orig)
         results.append({
             "title": title,
             "url": dl_url,
-            "orig_url": ii.get("url", ""),
+            "thumb": thumb or orig,
+            "orig_url": orig,
             "width": w,
             "height": h,
             "ratio": ratio,
@@ -168,9 +296,8 @@ def score_candidate(cand: dict, model_tokens: list) -> int:
     for tok in model_tokens:
         if len(tok) >= 2 and tok in tl:
             score += 20
-    # Prefer aspect ratios close to 16:9 (1.78) or 3:2 (1.5)
-    score -= int(abs(cand["ratio"] - 1.6) * 20)
-    if cand["width"] >= 1600:
+    score -= int(abs(cand["ratio"] - 1.6) * 18)
+    if cand["width"] >= 1400:
         score += 10
     return score
 
@@ -186,10 +313,10 @@ def process_and_save_webp(img_bytes: bytes, out_path: Path) -> tuple:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Download 16:9 WebP photos for electromobil.kz from Wikimedia Commons")
+    parser = argparse.ArgumentParser(description="Download 16:9 WebP photos for electromobil.kz")
     parser.add_argument("--force", action="store_true", help="Re-download existing photos")
-    parser.add_argument("--only", type=str, default="", help="Download only matching model id (e.g. xiaomi-su7)")
-    parser.add_argument("--dry-run", action="store_true", help="Print planned queries without network requests")
+    parser.add_argument("--only", type=str, default="", help="Download only matching model id/slug")
+    parser.add_argument("--dry-run", action="store_true", help="Print planned targets")
     args = parser.parse_args()
 
     models = json.loads(MODELS_PATH.read_text(encoding="utf-8"))
@@ -201,57 +328,72 @@ def main() -> None:
 
     if args.dry_run:
         for m in models:
-            qs = SEARCH_QUERIES.get(m["id"], [m["name"]])
-            print(f"{m['id']:26s} -> {qs}")
+            print(f"{m['id']:26s} -> wiki={WIKI_TITLES.get(m['id'])} | fallback={SEARCH_QUERIES.get(m['id'])}")
         print(f"Total: {len(models)} models")
         return
 
-    ok, skipped, failed = 0, 0, []
-    manifest = {}
-
-    for idx, m in enumerate(models, 1):
+    todo = []
+    skipped = 0
+    for m in models:
         out_path = OUT_ROOT / m["brand"] / f"{m['slug']}.webp"
         if out_path.exists() and not args.force:
-            print(f"[{idx:02d}/{len(models)}] SKIP (exists): {m['id']}")
             skipped += 1
-            continue
+        else:
+            todo.append(m)
 
-        queries = SEARCH_QUERIES.get(m["id"], [f"{m['name']} front", m["name"]])
-        tokens = [t.lower() for t in re.split(r"[^a-zA-Z0-9]+", m["name"]) if t]
+    print(f"To download: {len(todo)} (skipping {skipped} existing)")
+    wiki_map = fetch_wiki_pageimages([m["id"] for m in todo])
+    print(f"Wikipedia curated hits: {len(wiki_map)}/{len(todo)}")
 
-        best = None
-        best_score = -9999
-        for q in queries:
-            try:
-                cands = search_commons(q)
-            except Exception as e:
-                print(f"  search err ({q}): {e}")
-                continue
-            for c in cands:
-                sc = score_candidate(c, tokens)
-                if sc > best_score:
-                    best_score = sc
-                    best = c
-            if best is not None and best_score >= 25:
-                break
-            time.sleep(0.5)
+    ok, failed = 0, []
+    manifest = {}
 
-        if best is None or best_score < -20:
-            print(f"[{idx:02d}/{len(models)}] MISS: {m['id']} (best_score={best_score})")
+    for idx, m in enumerate(todo, 1):
+        out_path = OUT_ROOT / m["brand"] / f"{m['slug']}.webp"
+        picked = wiki_map.get(m["id"])
+
+        if not picked:
+            queries = SEARCH_QUERIES.get(m["id"], [m["name"]])
+            tokens = [t.lower() for t in re.split(r"[^a-zA-Z0-9]+", m["name"]) if t]
+            best = None
+            best_score = -9999
+            for q in queries:
+                try:
+                    cands = search_commons(q)
+                except Exception as e:
+                    print(f"  search err ({q}): {e}")
+                    continue
+                for c in cands:
+                    sc = score_candidate(c, tokens)
+                    if sc > best_score:
+                        best_score = sc
+                        best = c
+                if best is not None and best_score >= 20:
+                    break
+                time.sleep(1.2)
+            if best is not None and best_score >= -30:
+                picked = best
+
+        if not picked:
+            print(f"[{idx:02d}/{len(todo)}] MISS: {m['id']}")
             failed.append(m["id"])
             continue
 
         try:
-            raw = http_get(best["url"], timeout=25)
-            fsize, dims = process_and_save_webp(raw, out_path)
+            raw = http_get(picked["url"], timeout=30)
+            fsize, _ = process_and_save_webp(raw, out_path)
             ok += 1
-            manifest[m["id"]] = {"file": str(out_path.relative_to(ROOT)), "source": best["title"], "url": best["orig_url"]}
-            print(f"[{idx:02d}/{len(models)}] OK: {m['id']} <- {best['title']} ({fsize // 1024} KB, score={best_score})")
+            manifest[m["id"]] = {
+                "file": str(out_path.relative_to(ROOT)),
+                "source": picked["title"],
+                "url": picked["orig_url"],
+            }
+            print(f"[{idx:02d}/{len(todo)}] OK: {m['id']} <- {picked['title']} ({fsize // 1024} KB)")
         except Exception as e:
-            print(f"[{idx:02d}/{len(models)}] ERR: {m['id']} -> {e}")
+            print(f"[{idx:02d}/{len(todo)}] ERR: {m['id']} ({picked['title']}) -> {e}")
             failed.append(m["id"])
 
-        time.sleep(0.8)
+        time.sleep(2.2)
 
     if manifest:
         man_path = ROOT / "data" / "photo_sources.json"
