@@ -1,15 +1,11 @@
 services:
   web:
-    image: php:8.2-apache
+    build:
+      context: .
+      dockerfile: .docker/Dockerfile
     container_name: electromobil_kz_web
+    restart: unless-stopped
     ports:
-      - "127.0.0.1:8094:80"
+      - "${PORT:-8094}:80"
     volumes:
       - .:/var/www/html:ro
-    environment:
-      APACHE_DOCUMENT_ROOT: /var/www/html/public
-    command: >
-      bash -lc "a2enmod rewrite expires headers >/dev/null
-      && sed -ri 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf /etc/apache2/apache2.conf
-      && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
-      && apache2-foreground"
