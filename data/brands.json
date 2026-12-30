@@ -1,0 +1,152 @@
+[
+  {
+    "slug": "zeekr",
+    "name": "Zeekr",
+    "country_ru": "Китай (Geely Holding)",
+    "country_kk": "Қытай (Geely Holding)",
+    "official_kz": true,
+    "accent": "#0f766e",
+    "desc_ru": "Премиальный электробренд холдинга Geely на платформе SEA. Лидер продаж электромобилей в Казахстане с официальным дистрибьютором и мощной 800-вольтовой архитектурой.",
+    "desc_kk": "Geely холдингінің SEA платформасындағы премиум электромобиль бренді. Қазақстандағы ең танымал электромобиль маркасы."
+  },
+  {
+    "slug": "byd",
+    "name": "BYD",
+    "country_ru": "Китай",
+    "country_kk": "Қытай",
+    "official_kz": true,
+    "accent": "#0284c7",
+    "desc_ru": "Мировой лидер по производству электромобилей и гибридов DM-i с фирменными безопасными батареями Blade LFP. Официально представлен в Казахстане (Astana Motors).",
+    "desc_kk": "Blade LFP қауіпсіз батареялары бар электромобильдер мен DM-i гибридтердің әлемдік көшбасшысы. Қазақстанда ресми түрде ұсынылған."
+  },
+  {
+    "slug": "li-auto",
+    "name": "Li Auto (Lixiang)",
+    "country_ru": "Китай",
+    "country_kk": "Қытай",
+    "official_kz": false,
+    "accent": "#059669",
+    "desc_ru": "Главный хит среди последовательных гибридов (EREV) в Казахстане. Сочетают запас хода более 1 100 км на бензине+электричестве, пневмоподвеску и семейный комфорт.",
+    "desc_kk": "Қазақстандағы ең танымал тізбекті гибридтер (EREV). 1 100 км-ден астам жүріс қоры мен отбасылық жайлылықты біріктіреді."
+  },
+  {
+    "slug": "deepal",
+    "name": "Deepal (Shenlan)",
+    "country_ru": "Китай (Changan)",
+    "country_kk": "Қытай (Changan)",
+    "official_kz": true,
+    "accent": "#2563eb",
+    "desc_ru": "Суббренд Changan для электромобилей и гибридов EREV. Отличается агрессивным дизайном, высоким оснащением и доступной ценой в сегменте до 16–18 млн ₸.",
+    "desc_kk": "Changan корпорациясының электромобильдер мен EREV гибридтер суббренді. Қолжетімді бағасы мен бай жабдықталуымен ерекшеленеді."
+  },
+  {
+    "slug": "avatr",
+    "name": "Avatr",
+    "country_ru": "Китай (Changan + Huawei + CATL)",
+    "country_kk": "Қытай (Changan + Huawei + CATL)",
+    "official_kz": false,
+    "accent": "#7c3aed",
+    "desc_ru": "Совместный проект Changan, Huawei (HarmonyOS/ADS) и CATL (батареи). Футуристичный дизайн, 800V зарядка и передовые ассистенты вождения.",
+    "desc_kk": "Changan, Huawei және CATL бірлескен жобасы. Футуристік дизайн және 800V жылдам қуаттау жүйесі."
+  },
+  {
+    "slug": "xiaomi",
+    "name": "Xiaomi",
+    "country_ru": "Китай",
+    "country_kk": "Қытай",
+    "official_kz": false,
+    "accent": "#ea580c",
+    "desc_ru": "Самые обсуждаемые китайские электромобили: спортседан SU7 и кроссовер YU7 с выдающейся динамикой, аэродинамикой и экосистемой HyperOS.",
+    "desc_kk": "Жоғары динамикасы мен HyperOS экожүйесімен танымал болған Xiaomi SU7 және YU7 электромобильдері."
+  },
+  {
+    "slug": "voyah",
+    "name": "Voyah",
+    "country_ru": "Китай (Dongfeng)",
+    "country_kk": "Қытай (Dongfeng)",
+    "official_kz": true,
+    "accent": "#0369a1",
+    "desc_ru": "Премиальный суббренд Dongfeng: кроссовер Free и бизнес-минивэн Dream в версиях EV и EREV, адаптированные к зимней эксплуатации.",
+    "desc_kk": "Dongfeng концернінің премиум бренді: қысқы жағдайға бейімделген Free кроссовері мен Dream минивэні."
+  },
+  {
+    "slug": "aito",
+    "name": "AITO (Seres)",
+    "country_ru": "Китай (Huawei + Seres)",
+    "country_kk": "Қытай (Huawei + Seres)",
+    "official_kz": false,
+    "accent": "#4f46e5",
+    "desc_ru": "Интеллектуальные гибриды и электромобили с электроникой Huawei. Кроссовер M9 стал прямым конкурентом европейскому люксу в Казахстане.",
+    "desc_kk": "Huawei электроникасымен жабдықталған интеллектуалды гибридтер мен электромобильдер."
+  },
+  {
+    "slug": "tesla",
+    "name": "Tesla",
+    "country_ru": "США / Китай",
+    "country_kk": "АҚШ / Қытай",
+    "official_kz": false,
+    "accent": "#dc2626",
+    "desc_ru": "Эталон энергоэффективности, OTA-обновлений и минимального расхода кВт·ч зимой. В Казахстане популярны рестайлинговые Model 3 Highland и Model Y Juniper.",
+    "desc_kk": "Энергия тиімділігі мен бағдарламалық жаңартулардың эталоны. Қазақстанда Model 3 Highland және Model Y Juniper танымал."
+  },
+  {
+    "slug": "lynk-co",
+    "name": "Lynk & Co",
+    "country_ru": "Китай / Швеция (Geely + Volvo)",
+    "country_kk": "Қытай / Швеция (Geely + Volvo)",
+    "official_kz": false,
+    "accent": "#0d9488",
+    "desc_ru": "Европейская управляемость Volvo и китайская электротехника Geely: гибридный бестселлер 08 EM-P и флагманский электроседан Z10.",
+    "desc_kk": "Volvo басқарылуы мен Geely электр технологиясының үйлесімі: 08 EM-P гибриді және Z10 электроседаны."
+  },
+  {
+    "slug": "hongqi",
+    "name": "Hongqi",
+    "country_ru": "Китай (FAW)",
+    "country_kk": "Қытай (FAW)",
+    "official_kz": true,
+    "accent": "#b91c1c",
+    "desc_ru": "Флагманский бренд концерна FAW: полноразмерный представительский электрокроссовер E-HS9 и практичный седан E-QM5.",
+    "desc_kk": "FAW концернінің флагмандық бренді: E-HS9 электрокроссовері және E-QM5 электроседаны."
+  },
+  {
+    "slug": "kia",
+    "name": "Kia EV",
+    "country_ru": "Южная Корея",
+    "country_kk": "Оңтүстік Корея",
+    "official_kz": true,
+    "accent": "#334155",
+    "desc_ru": "Электрическая линейка Kia на платформе E-GMP с европейским портом CCS2, 800-вольтовой зарядкой и официальной поддержкой в РК.",
+    "desc_kk": "CCS2 порты мен 800V жылдам қуаттау жүйесі бар Kia E-GMP электр желісі."
+  },
+  {
+    "slug": "hyundai",
+    "name": "Hyundai Ioniq",
+    "country_ru": "Южная Корея",
+    "country_kk": "Оңтүстік Корея",
+    "official_kz": true,
+    "accent": "#1d4ed8",
+    "desc_ru": "Линейка Ioniq 5 и Ioniq 6 на архитектуре 800V с функцией V2L (питание внешних приборов до 3.6 кВт) и быстрой зарядкой 10–80% за 18 минут.",
+    "desc_kk": "800V архитектурасы мен V2L функциясы бар Hyundai Ioniq 5 және Ioniq 6 электромобильдері."
+  },
+  {
+    "slug": "geely-galaxy",
+    "name": "Geely Galaxy",
+    "country_ru": "Китай (Geely)",
+    "country_kk": "Қытай (Geely)",
+    "official_kz": true,
+    "accent": "#0891b2",
+    "desc_ru": "Современная линейка доступных электромобилей и гибридов Geely (E5, E8, Starship 7) с новыми коротколезвийными батареями Aegis Short Blade LFP.",
+    "desc_kk": "Жаңа Aegis Short Blade LFP батареялары бар қолжетімді Geely Galaxy электромобильдері мен гибридтері."
+  },
+  {
+    "slug": "chery-exlantix",
+    "name": "Exlantix / Rox / Chery EV",
+    "country_ru": "Китай",
+    "country_kk": "Қытай",
+    "official_kz": true,
+    "accent": "#15803d",
+    "desc_ru": "Электрические и гибридные модели нового поколения из Китая: премиальная линейка Exlantix (Chery), внедорожный гибрид Rox 01 и Chery eQ7.",
+    "desc_kk": "Қытайдан келетін жаңа буын электр және гибридті модельдер: Exlantix, Rox 01 және Chery eQ7."
+  }
+]

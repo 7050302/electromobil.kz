@@ -1,0 +1,40 @@
+RewriteEngine On
+RewriteBase /
+
+# Force non-www and HTTPS on production host
+RewriteCond %{HTTP_HOST} ^www\.electromobil\.kz$ [NC]
+RewriteRule ^(.*)$ https://electromobil.kz/$1 [R=301,L]
+
+RewriteCond %{HTTP_HOST} ^electromobil\.kz$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteRule ^(.*)$ https://electromobil.kz/$1 [R=301,L]
+
+# Deny dotfiles safely on Plesk/Apache 2.4
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# MIME Types
+AddType image/webp .webp
+AddType image/svg+xml .svg
+
+# Serve existing static files directly
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Enforce trailing slash on clean routes (except files with extensions)
+RewriteCond %{REQUEST_URI} !/$
+RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{2,5}$
+RewriteRule ^(.*)$ /$1/ [R=301,L]
+
+# Route all other URLs to index.php
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 30 days"
+    ExpiresByType application/javascript "access plus 30 days"
+    ExpiresByType image/webp "access plus 90 days"
+    ExpiresByType image/svg+xml "access plus 90 days"
+</IfModule>

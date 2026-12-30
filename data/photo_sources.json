@@ -1,0 +1,262 @@
+{
+  "zeekr-7x": {
+    "file": "public/images/models/zeekr/7x.webp",
+    "source": "File:Zeekr 7x, Auto 2025, Zurich (20251029-P1074321).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Zeekr_7x%2C_Auto_2025%2C_Zurich_%2820251029-P1074321%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  "byd-song-plus-ev": {
+    "file": "public/images/models/byd/song-plus-ev.webp",
+    "source": "File:BYD, EMS 2024, Essen (P1032025).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/BYD%2C_EMS_2024%2C_Essen_%28P1032025%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  "byd-dolphin": {
+    "file": "public/images/models/byd/dolphin.webp",
+    "source": "File:2026 BYD Dolphin G DM-i Comfort front view 01.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/2026_BYD_Dolphin_G_DM-i_Comfort_front_view_01.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  "byd-leopard-5": {
+    "file": "public/images/models/byd/leopard-5.webp",
+    "source": "File:2024 Fangchengbao Bao 5.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/2024_Fangchengbao_Bao_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  "li-auto-l6": {
+    "file": "public/images/models/li-auto/l6.webp",
+    "source": "File:2025 Li Auto L6 black front.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/2025_Li_Auto_L6_black_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  "li-auto-l9": {
+    "file": "public/images/models/li-auto/l9.webp",
+    "source": "File:Li Xiang L9 black front.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Li_Xiang_L9_black_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  "li-auto-mega": {
+    "file": "public/images/models/li-auto/mega.webp",
+    "source": "File:Li Auto Mega front quarter, Guangzhou, 202311171312.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Li_Auto_Mega_front_quarter%2C_Guangzhou%2C_202311171312.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  "deepal-s07": {
+    "file": "public/images/models/deepal/s07.webp",
+    "source": "File:2023 Chang'an Deepal S7, front 8.17.25.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/2023_Chang%27an_Deepal_S7%2C_front_8.17.25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  "avatr-07": {
+    "file": "public/images/models/avatr/07.webp",
+    "source": "File:Avatr 07, Koenigsplatz, IAA 2025, Munich (20250909-P1050659).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Avatr_07%2C_Koenigsplatz%2C_IAA_2025%2C_Munich_%2820250909-P1050659%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  "xiaomi-yu7": {
+    "file": "public/images/models/xiaomi/yu7.webp",
+    "source": "File:20250702 Xiaomi YU7 at Xiaomi Store, Zhengdong MIXC.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/20250702_Xiaomi_YU7_at_Xiaomi_Store%2C_Zhengdong_MIXC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  "tesla-model-3": {
+    "file": "public/images/models/tesla/model-3.webp",
+    "source": "File:2024 Tesla Model 3 Highland Performance AWD.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/2024_Tesla_Model_3_Highland_Performance_AWD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  "hyundai-ioniq-5": {
+    "file": "public/images/models/hyundai/ioniq-5.webp",
+    "source": "File:2024 Hyundai ioniq 5 N.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/2024_Hyundai_ioniq_5_N.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  "geely-galaxy-e8": {
+    "file": "public/images/models/geely-galaxy/e8.webp",
+    "source": "File:Geely Galaxy E8 20231120.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Geely_Galaxy_E8_20231120.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  "geely-galaxy-starship-7": {
+    "file": "public/images/models/geely-galaxy/starship-7.webp",
+    "source": "File:Geely Galaxy L7 001.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Geely_Galaxy_L7_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  "chery-exlantix-es": {
+    "file": "public/images/models/chery-exlantix/es.webp",
+    "source": "File:Exeed Sterra ES 001.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Exeed_Sterra_ES_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  "chery-exlantix-rox-01": {
+    "file": "public/images/models/chery-exlantix/rox-01.webp",
+    "source": "File:SZ 深圳 Shenzhen 福田 Futian 彩田路 Caitian Road 深業上城 UpperHills Shopping mall 極石汽車 Polestones vehicle car roadshow November 2023 R12S 01.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%A6%8F%E7%94%B0_Futian_%E5%BD%A9%E7%94%B0%E8%B7%AF_Caitian_Road_%E6%B7%B1%E6%A5%AD%E4%B8%8A%E5%9F%8E_UpperHills_Shopping_mall_%E6%A5%B5%E7%9F%B3%E6%B1%BD%E8%BB%8A_Polestones_vehicle_car_roadshow_November_2023_R12S_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  "zeekr-001": {
+    "file": "public/images/models/zeekr/001.webp",
+    "source": "Wiki:2022_Zeekr_001_(front).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/2022_Zeekr_001_%28front%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "zeekr-007": {
+    "file": "public/images/models/zeekr/007.webp",
+    "source": "Wiki:Zeekr_007_006_(cropped).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Zeekr_007_006_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "zeekr-x": {
+    "file": "public/images/models/zeekr/x.webp",
+    "source": "Wiki:2023_Zeekr_X_(front).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/2023_Zeekr_X_%28front%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "zeekr-009": {
+    "file": "public/images/models/zeekr/009.webp",
+    "source": "Wiki:Zeekr_009_003.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Zeekr_009_003.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "byd-song-plus-dmi": {
+    "file": "public/images/models/byd/song-plus-dmi.webp",
+    "source": "Wiki:2023_BYD_Song_Plus_DM-i_(front).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/2023_BYD_Song_Plus_DM-i_%28front%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "byd-yuan-plus": {
+    "file": "public/images/models/byd/yuan-plus.webp",
+    "source": "Wiki:BYD_Atto_3_1X7A6491.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/BYD_Atto_3_1X7A6491.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "byd-seal": {
+    "file": "public/images/models/byd/seal.webp",
+    "source": "Wiki:2022_BYD_Seal.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/2022_BYD_Seal.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "byd-han-ev": {
+    "file": "public/images/models/byd/han-ev.webp",
+    "source": "Wiki:2023_BYD_Han_DM-i_(facelift),_front_8.17.23.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/2023_BYD_Han_DM-i_%28facelift%29%2C_front_8.17.23.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "byd-seagull": {
+    "file": "public/images/models/byd/seagull.webp",
+    "source": "Wiki:2023_ВYD_Seagull_(front).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/2023_%D0%92YD_Seagull_%28front%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "li-auto-l7": {
+    "file": "public/images/models/li-auto/l7.webp",
+    "source": "Wiki:Li_Auto_L7_008.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Li_Auto_L7_008.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "li-auto-l8": {
+    "file": "public/images/models/li-auto/l8.webp",
+    "source": "Wiki:Li_Auto_L8_010.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Li_Auto_L8_010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "deepal-l07": {
+    "file": "public/images/models/deepal/l07.webp",
+    "source": "Wiki:2023_Chang'an_Shenlan_SL03_(front).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/2023_Chang%27an_Shenlan_SL03_%28front%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "deepal-g318": {
+    "file": "public/images/models/deepal/g318.webp",
+    "source": "Wiki:Deepal_G318_005.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Deepal_G318_005.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "avatr-11": {
+    "file": "public/images/models/avatr/11.webp",
+    "source": "Wiki:2022_Avatr_11_(front).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/2022_Avatr_11_%28front%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "avatr-12": {
+    "file": "public/images/models/avatr/12.webp",
+    "source": "Wiki:(CHN-Guangdong)_Showcar_Avatr_12_No-plate_2024-05-26.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/%28CHN-Guangdong%29_Showcar_Avatr_12_No-plate_2024-05-26.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "xiaomi-su7": {
+    "file": "public/images/models/xiaomi/su7.webp",
+    "source": "Wiki:(CHN-Shanghai)_Private_Xiaomi_SU7_沪A7WE106_2024-11-24.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/%28CHN-Shanghai%29_Private_Xiaomi_SU7_%E6%B2%AAA7WE106_2024-11-24.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "voyah-free": {
+    "file": "public/images/models/voyah/free.webp",
+    "source": "Wiki:(CHN-Shanghai)_Showcar_Voyah_Free+_No-plate_2025-12-21.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/%28CHN-Shanghai%29_Showcar_Voyah_Free%2B_No-plate_2025-12-21.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "voyah-dream": {
+    "file": "public/images/models/voyah/dream.webp",
+    "source": "Wiki:2021_Voyah_Dreamer_(front).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/2021_Voyah_Dreamer_%28front%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "voyah-passion": {
+    "file": "public/images/models/voyah/passion.webp",
+    "source": "Wiki:Voyah_Zhiguang_001.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Voyah_Zhiguang_001.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "aito-m5": {
+    "file": "public/images/models/aito/m5.webp",
+    "source": "Wiki:2022_Seres_AITO_M5_(front).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/2022_Seres_AITO_M5_%28front%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "aito-m7": {
+    "file": "public/images/models/aito/m7.webp",
+    "source": "Wiki:AITO_M7_II_008.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/AITO_M7_II_008.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "aito-m9": {
+    "file": "public/images/models/aito/m9.webp",
+    "source": "Wiki:AITO_M9_II_005.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/AITO_M9_II_005.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "tesla-model-y": {
+    "file": "public/images/models/tesla/model-y.webp",
+    "source": "Wiki:Tesla_Model_Y_Premium_(Facelift)_–_f_05052026.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Tesla_Model_Y_Premium_%28Facelift%29_%E2%80%93_f_05052026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "tesla-model-x": {
+    "file": "public/images/models/tesla/model-x.webp",
+    "source": "Wiki:2017_Tesla_Model_X_100D_Front.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/2017_Tesla_Model_X_100D_Front.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "lynk-co-08": {
+    "file": "public/images/models/lynk-co/08.webp",
+    "source": "Wiki:2023_Lynk_&_Co_08.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/2023_Lynk_%26_Co_08.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "lynk-co-z10": {
+    "file": "public/images/models/lynk-co/z10.webp",
+    "source": "Wiki:Lynk_&_Co_Z10_006.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Lynk_%26_Co_Z10_006.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "hongqi-e-hs9": {
+    "file": "public/images/models/hongqi/e-hs9.webp",
+    "source": "Wiki:Hongqi_E-HS9_IMG_0753_(cropped).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Hongqi_E-HS9_IMG_0753_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "hongqi-e-qm5": {
+    "file": "public/images/models/hongqi/e-qm5.webp",
+    "source": "Wiki:2021_FAW_Hongqi_E-QM5_(front).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/2021_FAW_Hongqi_E-QM5_%28front%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "kia-ev5": {
+    "file": "public/images/models/kia/ev5.webp",
+    "source": "Wiki:2024_Kia_EV5_Earth_Exclusive_AWD_(Thailand)_front_view.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/2024_Kia_EV5_Earth_Exclusive_AWD_%28Thailand%29_front_view.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "kia-ev6": {
+    "file": "public/images/models/kia/ev6.webp",
+    "source": "Wiki:2021_Kia_EV6_GT-Line_S.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/2021_Kia_EV6_GT-Line_S.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "kia-ev9": {
+    "file": "public/images/models/kia/ev9.webp",
+    "source": "Wiki:Kia_EV9_1X7A2472.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Kia_EV9_1X7A2472.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "hyundai-ioniq-6": {
+    "file": "public/images/models/hyundai/ioniq-6.webp",
+    "source": "Wiki:2023_Hyundai_Ioniq_6_Limited,_front_4.27.23.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/2023_Hyundai_Ioniq_6_Limited%2C_front_4.27.23.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "geely-galaxy-e5": {
+    "file": "public/images/models/geely-galaxy/e5.webp",
+    "source": "Wiki:Geely_Galaxy_E5_003_(cropped).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Geely_Galaxy_E5_003_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "chery-exlantix-et": {
+    "file": "public/images/models/chery-exlantix/et.webp",
+    "source": "Wiki:Exeed_Sterra_ET_005.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Exeed_Sterra_ET_005.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "chery-exlantix-eq7": {
+    "file": "public/images/models/chery-exlantix/eq7.webp",
+    "source": "Wiki:Chery_eQ7_003.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Chery_eQ7_003.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  },
+  "chery-exlantix-nevo-q05": {
+    "file": "public/images/models/chery-exlantix/nevo-q05.webp",
+    "source": "Wiki:2026_Nevo_Q05.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/2026_Nevo_Q05.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+  }
+}
