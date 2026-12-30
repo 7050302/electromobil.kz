@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 import unittest
@@ -83,6 +84,22 @@ class TestCatalogIntegrity(unittest.TestCase):
             txt = p.read_text(encoding="utf-8")
             self.assertNotIn("avtosalony", txt.lower(), f"Affiliation leak in {p}")
             self.assertNotIn("rl_cnt_bg", txt, f"Legacy class leak in {p}")
+
+    def test_zero_shared_images_with_avtosalony(self):
+        ev_img_dir = ROOT / "public" / "images"
+        avto_img_dir = ROOT.parent / "avtosalony.kz" / "public" / "images" / "cars"
+        if not ev_img_dir.exists() or not avto_img_dir.exists():
+            return
+        ev_files = [p for p in ev_img_dir.rglob("*") if p.is_file() and p.suffix.lower() in {".webp", ".jpg", ".jpeg", ".png"}]
+        if not ev_files:
+            return
+        avto_hashes = set()
+        for p in avto_img_dir.rglob("*"):
+            if p.is_file() and p.suffix.lower() in {".webp", ".jpg", ".jpeg", ".png"}:
+                avto_hashes.add(hashlib.sha256(p.read_bytes()).hexdigest())
+        for p in ev_files:
+            h = hashlib.sha256(p.read_bytes()).hexdigest()
+            self.assertNotIn(h, avto_hashes, f"Image {p} duplicates an image from avtosalony.kz!")
 
     def test_php_files_basic_syntax_balance(self):
         for p in list((ROOT / "src").rglob("*.php")) + [ROOT / "public/index.php"]:
