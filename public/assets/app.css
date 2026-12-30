@@ -269,6 +269,72 @@ p { margin: 0 0 1rem; }
 .ev-article-block { margin-bottom: 26px; }
 .ev-article-block p { font-size: 1.02rem; line-height: 1.7; color: #1e293b; }
 
+/* Charging Map & Stations */
+.ev-map-controls {
+  display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: center;
+  margin-bottom: 16px;
+}
+.ev-map-controls select {
+  width: 100%; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface);
+  font-size: 0.92rem; color: var(--ink);
+}
+.ev-map-counter { font-size: 0.9rem; color: var(--muted); white-space: nowrap; }
+.ev-map-wrap {
+  border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+  background: var(--surface-alt);
+}
+.ev-map { width: 100%; height: 460px; z-index: 1; }
+.ev-pin {
+  background: #0f172a; color: #5eead4; border: 2px solid #14b8a6;
+  border-radius: 999px; font-weight: 800; font-size: 11px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.35);
+  white-space: nowrap; padding: 0 6px;
+}
+.ev-pin-fast { background: #0d9488; color: #fff; border-color: #0f172a; }
+.ev-popup h4 { margin: 0 0 4px; font-size: 0.95rem; }
+.ev-popup p { margin: 0 0 6px; font-size: 0.82rem; color: #475569; }
+.ev-popup-links { display: flex; gap: 8px; margin-top: 8px; }
+.ev-popup-links a {
+  padding: 4px 10px; border-radius: 6px; background: #0f172a; color: #fff !important;
+  font-size: 0.78rem; font-weight: 700; text-decoration: none !important;
+}
+.ev-popup-links a:first-child { background: #0d9488; }
+
+.ev-station-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px; margin-top: 22px;
+}
+.ev-station-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px; display: flex; flex-direction: column; gap: 8px; cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.ev-station-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.ev-station-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ev-station-net { font-size: 0.78rem; font-weight: 600; }
+.ev-station-card h3 { margin: 0; font-size: 0.98rem; }
+.ev-station-addr { margin: 0; font-size: 0.84rem; }
+.ev-station-ports { display: flex; flex-wrap: wrap; gap: 6px; }
+.ev-station-ports span {
+  font-size: 0.74rem; font-weight: 700; padding: 2px 8px;
+  border-radius: 6px; background: var(--surface-alt); color: var(--ink);
+}
+.ev-station-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+.ev-station-links { display: flex; gap: 8px; }
+.ev-station-links a {
+  font-size: 0.78rem; font-weight: 700; padding: 4px 9px;
+  border-radius: 6px; background: var(--surface-alt); color: var(--ink);
+  text-decoration: none !important;
+}
+.ev-station-links a:hover { background: var(--accent); color: #fff; }
+
 /* Footer */
 .ev-footer { background: #0f172a; color: #e2e8f0; padding: 48px 0 28px; margin-top: 40px; }
 .ev-logo-footer { color: #fff; margin-bottom: 10px; }
@@ -285,7 +351,8 @@ p { margin: 0 0 1rem; }
 }
 
 @media (max-width: 900px) {
-  .ev-hero-grid, .ev-model-hero, .ev-calc-grid, .ev-pros-cons { grid-template-columns: 1fr; }
+  .ev-hero-grid, .ev-model-hero, .ev-calc-grid, .ev-pros-cons, .ev-map-controls { grid-template-columns: 1fr; }
+  .ev-map { height: 340px; }
   .ev-footer-grid { grid-template-columns: 1fr 1fr; }
   .ev-burger { display: inline-flex; }
   .ev-nav {

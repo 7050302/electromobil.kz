@@ -27,7 +27,10 @@ $selfUrl = $isKk ? $kkUrl : $ruUrl;
   <meta property="og:description" content="<?= htmlspecialchars($description ?? '', ENT_QUOTES, 'UTF-8') ?>">
   <meta property="og:url" content="<?= htmlspecialchars($selfUrl, ENT_QUOTES, 'UTF-8') ?>">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="stylesheet" href="/assets/app.css?v=20261230a">
+  <link rel="stylesheet" href="/assets/app.css?v=20261230b">
+  <?php if (!empty($loadLeaflet)): ?>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <?php endif; ?>
   <?php if (!empty($schema)): ?>
   <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
   <?php endif; ?>
@@ -102,6 +105,28 @@ $selfUrl = $isKk ? $kkUrl : $ruUrl;
     </div>
   </footer>
 
-  <script defer src="/assets/app.js?v=20261230a"></script>
+  <?php if (!empty($loadLeaflet)): ?>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <?php endif; ?>
+  <script defer src="/assets/app.js?v=20261230b"></script>
+  <?php
+  $evHost = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+  $evIsLocal = ($evHost === '' || strpos($evHost, 'localhost') !== false || strpos($evHost, '127.0.0.1') !== false);
+  if (!$evIsLocal):
+  ?>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){
+          m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+          m[i].l=1*new Date();
+          for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=116426671', 'ym');
+
+      ym(116426671, 'init', {ssr:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/116426671" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+  <?php endif; ?>
 </body>
 </html>

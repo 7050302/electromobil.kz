@@ -350,18 +350,22 @@ final class App
     private static function renderCharging(string $lang, ?array $city): void
     {
         $cities = Data::cities();
+        $citySlug = $city !== null ? $city['slug'] : null;
+        $stations = Data::stations($citySlug);
+        $mapCenter = Data::mapCenter($citySlug);
         $cityName = $city !== null ? ($lang === 'kk' ? $city['name_kk'] : $city['name_ru']) : '';
         $cityIn = $city !== null ? ($lang === 'kk' ? $city['in_kk'] : $city['in_ru']) : ($lang === 'kk' ? 'Қазақстанда' : 'в Казахстане');
 
         $title = $lang === 'kk'
-            ? "Электромобильдерді қуаттау станциялары {$cityIn} (GB/T, CCS2) — тарифтер 2026"
-            : "Зарядные станции для электромобилей {$cityIn} (GB/T, CCS2, Type 2) — тарифы 2026";
+            ? "Электромобильдерді қуаттау станцияларының картасы {$cityIn} (GB/T, CCS2) — 2026"
+            : "Карта зарядных станций для электромобилей {$cityIn} (GB/T, CCS2, Type 2) — 2026";
         $description = $lang === 'kk'
-            ? "{$cityIn} ЭҚС желілері, жылдам DC және үй тарифтері (кВт·сағ), GB/T мен CCS2 қосқыштары туралы ақпарат."
-            : "Справочник зарядных станций {$cityIn}: быстрые DC и медленные AC разъёмы (GB/T, CCS2), тарифы за кВт·ч и советы по зарядке дома.";
+            ? "{$cityIn} ЭҚС интерактивті картасы: жылдам DC (60–160 кВт) және AC станциялар, GB/T пен CCS2 қосқыштары, кВт·сағ тарифтері."
+            : "Интерактивная карта зарядных станций {$cityIn}: быстрые DC (60–160 кВт) и AC ЭЗС с фильтрами по GB/T, CCS2 и тарифам кВт·ч.";
 
-        self::render('charging', compact('lang', 'title', 'description', 'cities', 'city', 'cityName', 'cityIn') + [
+        self::render('charging', compact('lang', 'title', 'description', 'cities', 'city', 'cityName', 'cityIn', 'stations', 'mapCenter') + [
             'canonicalPath' => $city !== null ? '/zaryadki/' . $city['slug'] . '/' : '/zaryadki/',
+            'loadLeaflet' => true,
         ]);
     }
 
