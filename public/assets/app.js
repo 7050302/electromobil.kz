@@ -251,10 +251,13 @@
     function buildPopup(st) {
       var g2 = 'https://2gis.kz/geo/' + encodeURIComponent(st.lng + ',' + st.lat);
       var ym = 'https://yandex.kz/maps/?rtext=~' + encodeURIComponent(st.lat + ',' + st.lng) + '&rtt=auto';
+      var powTxt = Number(st.power_kw) > 0 ? (' · <strong>' + st.power_kw + ' кВт</strong>') : '';
+      var portsTxt = (st.ports && st.ports.length) ? (escHtml(st.ports.join(', ')) + ' · ') : '';
+      var tariffTxt = Number(st.tariff_kzt) > 0 ? (' (~' + st.tariff_kzt + ' ₸)') : '';
       return '<div class="ev-popup">'
         + '<h4>' + escHtml(st.name) + '</h4>'
-        + '<p>' + escHtml(st.address) + ' · <strong>' + st.power_kw + (isKkMap ? ' кВт' : ' кВт') + '</strong></p>'
-        + '<p>' + escHtml((st.ports || []).join(', ')) + ' · ' + escHtml(st.network) + ' (~' + st.tariff_kzt + ' ₸)</p>'
+        + '<p>' + escHtml(st.address || st.network) + powTxt + '</p>'
+        + '<p>' + portsTxt + escHtml(st.network) + tariffTxt + '</p>'
         + '<div class="ev-popup-links">'
         + '<a href="' + g2 + '" target="_blank" rel="noopener noreferrer">2GIS</a>'
         + '<a href="' + ym + '" target="_blank" rel="noopener noreferrer">' + (isKkMap ? 'Маршрут' : 'Яндекс.Карты') + '</a>'
@@ -276,12 +279,14 @@
         count++;
         visibleIds[st.id] = true;
 
-        var cls = Number(st.power_kw) >= 120 ? 'ev-pin ev-pin-fast' : 'ev-pin';
+        var pow = Number(st.power_kw) || 0;
+        var cls = pow >= 120 ? 'ev-pin ev-pin-fast' : 'ev-pin';
+        var label = pow > 0 ? ('⚡' + pow) : '⚡';
         var icon = window.L.divIcon({
           className: '',
-          html: '<div class="' + cls + '">⚡' + st.power_kw + '</div>',
-          iconSize: [52, 24],
-          iconAnchor: [26, 12]
+          html: '<div class="' + cls + '">' + label + '</div>',
+          iconSize: [pow > 0 ? 52 : 28, 24],
+          iconAnchor: [pow > 0 ? 26 : 14, 12]
         });
         var mk = window.L.marker([st.lat, st.lng], { icon: icon }).bindPopup(buildPopup(st));
         mk.addTo(markersLayer);

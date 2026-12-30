@@ -71,18 +71,26 @@ foreach ($cities as $cItem) {
           data-power="<?= (int) $st['power_kw'] ?>"
           data-ports="<?= htmlspecialchars(implode('|', $st['ports']), ENT_QUOTES, 'UTF-8') ?>">
           <div class="ev-station-top">
-            <span class="ev-tag"><?= (int) $st['power_kw'] ?> <?= I18n::t('kw', $lang) ?></span>
+            <?php if ((int) $st['power_kw'] > 0): ?>
+              <span class="ev-tag"><?= (int) $st['power_kw'] ?> <?= I18n::t('kw', $lang) ?></span>
+            <?php else: ?>
+              <span class="ev-tag">⚡ EV</span>
+            <?php endif; ?>
             <span class="ev-muted ev-station-net"><?= htmlspecialchars($st['network'], ENT_QUOTES, 'UTF-8') ?></span>
           </div>
           <h3><?= htmlspecialchars($st['name'], ENT_QUOTES, 'UTF-8') ?></h3>
-          <p class="ev-muted ev-station-addr"><?= htmlspecialchars($st['address'], ENT_QUOTES, 'UTF-8') ?></p>
+          <?php if (!empty($st['address'])): ?>
+            <p class="ev-muted ev-station-addr"><?= htmlspecialchars($st['address'], ENT_QUOTES, 'UTF-8') ?></p>
+          <?php endif; ?>
+          <?php if (!empty($st['ports'])): ?>
           <div class="ev-station-ports">
             <?php foreach ($st['ports'] as $pt): ?>
               <span><?= htmlspecialchars($pt, ENT_QUOTES, 'UTF-8') ?></span>
             <?php endforeach; ?>
           </div>
+          <?php endif; ?>
           <div class="ev-station-foot">
-            <strong>~<?= (int) $st['tariff_kzt'] ?> ₸/<?= I18n::t('kwh', $lang) ?></strong>
+            <strong><?= (int) $st['tariff_kzt'] > 0 ? ('~' . (int) $st['tariff_kzt'] . ' ₸/' . I18n::t('kwh', $lang)) : ($isKk ? 'Тариф қосымшада' : 'Тариф в сети ЭЗС') ?></strong>
             <div class="ev-station-links">
               <a href="https://2gis.kz/geo/<?= urlencode($st['lng'] . ',' . $st['lat']) ?>" target="_blank" rel="noopener noreferrer">2GIS</a>
               <a href="https://yandex.kz/maps/?rtext=~<?= urlencode($st['lat'] . ',' . $st['lng']) ?>&amp;rtt=auto" target="_blank" rel="noopener noreferrer"><?= $isKk ? 'Маршрут' : 'Яндекс' ?></a>
